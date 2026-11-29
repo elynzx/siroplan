@@ -1,6 +1,9 @@
 import { Task } from "../models/Task.js";
 import { SubTask } from "../models/SubTask.js";
 
+const TASKS_KEY = "tasks_key";
+const TASK_ID_KEY = "task_id_key";
+
 export class TaskManager {
   constructor() {
     this.taskList = [];
@@ -16,7 +19,7 @@ export class TaskManager {
     priority,
     status,
     subTasks = [],
-    updatedAt
+    updatedAt,
   ) {
     const newTask = new Task(
       this.taskId,
@@ -28,7 +31,7 @@ export class TaskManager {
       priority,
       status,
       subTasks,
-      updatedAt
+      updatedAt,
     );
 
     this.taskList.push(newTask);
@@ -51,7 +54,7 @@ export class TaskManager {
 
   getTasksWithProject(projectId) {
     return this.taskList.filter(
-      (task) => Number(task.project) === Number(projectId)
+      (task) => Number(task.project) === Number(projectId),
     );
   }
 
@@ -73,7 +76,7 @@ export class TaskManager {
     newDeadline,
     newPriority,
     newStatus,
-    newSubTasks
+    newSubTasks,
   ) {
     const task = this.getTaskById(taskId);
     if (task) {
@@ -98,51 +101,57 @@ export class TaskManager {
   /* SubTasks */
   addSubtask(taskId, description, completed = false) {
     const task = this.getTaskById(taskId);
-    if (task && description && description.trim() !== "") {
-      if (!Array.isArray(task.subTasks)) {
-        task.subTasks = [];
-      }
-      const newSubtask = new SubTask(description.trim(), Boolean(completed));
-      task.subTasks.push(newSubtask);
-      this.saveToLocalStorage();
-      return newSubtask;
+    if (!task || !description || description.trim() === "") {
+      return null;
     }
-    return null;
+
+    if (!Array.isArray(task.subTasks)) {
+      task.subTasks = [];
+    }
+
+    const newSubtask = new SubTask(description.trim(), Boolean(completed));
+    task.subTasks.push(newSubtask);
+    this.saveToLocalStorage();
+    return newSubtask;
   }
 
   toggleSubtask(taskId, subtaskId) {
     const task = this.getTaskById(taskId);
-    if (task && Array.isArray(task.subTasks)) {
-      const subtask = task.subTasks.find((st) => st.id === subtaskId);
-      if (subtask) {
-        subtask.completed = !subtask.completed;
-        this.saveToLocalStorage();
-        return subtask;
-      }
+    if (!task || !Array.isArray(task.subTasks)) {
+      return null;
     }
-    return null;
+
+    const subtask = task.subTasks.find((subTask) => subTask.id === subtaskId);
+    if (!subtask) {
+      return null;
+    }
+
+    subtask.completed = !subtask.completed;
+    this.saveToLocalStorage();
+    return subtask;
   }
 
   deleteSubtask(taskId, subtaskId) {
     const task = this.getTaskById(taskId);
-    if (task && Array.isArray(task.subTasks)) {
-      task.subTasks = task.subTasks.filter((st) => st.id !== subtaskId);
-      this.saveToLocalStorage();
+    if (!task || !Array.isArray(task.subTasks)) {
+      return;
     }
+    task.subTasks = task.subTasks.filter((subtask) => subtask.id !== subtaskId);
+    this.saveToLocalStorage();
   }
 
   saveToLocalStorage() {
-    localStorage.setItem("tasks_key", JSON.stringify(this.taskList));
-    localStorage.setItem("task_id_key", this.taskId);
+    localStorage.setItem(TASKS_KEY, JSON.stringify(this.taskList));
+    localStorage.setItem(TASK_ID_KEY, this.taskId);
   }
 
   loadFromLocalStorage() {
-    const storedTasks = localStorage.getItem("tasks_key");
+    const storedTasks = localStorage.getItem(TASKS_KEY);
     if (storedTasks !== null) {
       this.taskList = JSON.parse(storedTasks);
     }
 
-    const lastTaskId = localStorage.getItem("task_id_key");
+    const lastTaskId = localStorage.getItem(TASK_ID_KEY);
     if (lastTaskId !== null) {
       this.taskId = Number(lastTaskId);
     }
