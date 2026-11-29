@@ -65,20 +65,15 @@ export class TaskManager {
   }
 
   async fetchTasks() {
-    try {
-      const apiTasks = await getTasksFromApi();
+    const apiTasks = await getTasksFromApi();
 
-      this.taskList = [];
-      for (const taskItem of apiTasks) {
-        const task = buildTaskFromApi(taskItem);
-        this.taskList.push(task);
-      }
-
-      return this.taskList;
-    } catch {
-      this.taskList = [];
-      return [];
+    this.taskList = [];
+    for (const taskItem of apiTasks) {
+      const task = buildTaskFromApi(taskItem);
+      this.taskList.push(task);
     }
+
+    return this.taskList;
   }
 
   async addTask(

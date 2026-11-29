@@ -13,20 +13,15 @@ export class ProjectManager {
   }
 
   async fetchProjects() {
-    try {
-      const apiProjects = await getProjectsFromApi();
+    const apiProjects = await getProjectsFromApi();
 
-      this.projectList = [];
-      for (const projectItem of apiProjects) {
-        const project = new Project(projectItem.id, projectItem.title);
-        this.projectList.push(project);
-      }
-
-      return this.projectList;
-    } catch {
-      this.projectList = [];
-      return [];
+    this.projectList = [];
+    for (const projectItem of apiProjects) {
+      const project = new Project(projectItem.id, projectItem.title);
+      this.projectList.push(project);
     }
+
+    return this.projectList;
   }
 
   async addProject(title) {

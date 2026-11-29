@@ -1,6 +1,12 @@
 export const BASE_URL = "http://localhost:8080/api";
 
 export function showApiNotification(message) {
+  // Si el Splash Screen sigue abierto esperando al servidor, no mostramos el banner rojo encima
+  const splashScreen = document.getElementById("splashScreen");
+  if (splashScreen && !splashScreen.classList.contains("is-hidden")) {
+    return;
+  }
+
   const existing = document.getElementById("apiNotificationBanner");
   if (existing) {
     existing.remove();
@@ -39,8 +45,8 @@ export async function handleHttpError(response) {
   let errorMessage = "Something went wrong. Please try again in a moment.";
 
   if (response.status === 400) {
-    const errorResponseMap = await response.json();
-    errorMessage = "Please check the form: " + Object.values(errorResponseMap).join(" | ");
+    const errorsMap = await response.json();
+    errorMessage = "Please check the form: " + Object.values(errorsMap).join(" | ");
   } else if (response.status === 404) {
     errorMessage = await response.text();
   } else if (response.status >= 500) {
