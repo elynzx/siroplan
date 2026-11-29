@@ -1,5 +1,8 @@
 import { Project } from "../models/Project.js";
 
+const PROJECTS_KEY = "projects_key";
+const PROJECT_ID_KEY = "project_id_key";
+
 export class ProjectManager {
   constructor() {
     this.projectList = [];
@@ -50,17 +53,17 @@ export class ProjectManager {
   }
 
   saveToLocalStorage() {
-    localStorage.setItem("projects_key", JSON.stringify(this.projectList));
-    localStorage.setItem("project_id_key", this.projectId);
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(this.projectList));
+    localStorage.setItem(PROJECT_ID_KEY, this.projectId);
   }
 
   loadFromLocalStorage() {
-    const storedProjects = localStorage.getItem("projects_key");
+    const storedProjects = localStorage.getItem(PROJECTS_KEY);
     if (storedProjects !== null) {
       this.projectList = JSON.parse(storedProjects);
     }
 
-    const lastProjectId = localStorage.getItem("project_id_key");
+    const lastProjectId = localStorage.getItem(PROJECT_ID_KEY);
     if (lastProjectId !== null) {
       this.projectId = Number(lastProjectId);
     }
