@@ -1,25 +1,46 @@
 import { Project } from "../models/Project.js";
-
-const PROJECTS_KEY = "projects_key";
-const PROJECT_ID_KEY = "project_id_key";
+import {
+  getProjectsFromApi,
+  createProjectInApi,
+  updateProjectInApi,
+  deleteProjectInApi,
+} from "./projectApi.js";
 
 export class ProjectManager {
   constructor() {
     this.projectList = [];
-    this.projectId = 1;
     this.activeProjectId = "all";
   }
 
-  addProject(title) {
-    const newProject = new Project(this.projectId, title);
+  async fetchProjects() {
+    try {
+      const apiProjects = await getProjectsFromApi();
+
+      this.projectList = [];
+      for (const projectItem of apiProjects) {
+        const project = new Project(projectItem.id, projectItem.title);
+        this.projectList.push(project);
+      }
+
+      return this.projectList;
+    } catch {
+      this.projectList = [];
+      return [];
+    }
+  }
+
+  async addProject(title) {
+    const newProjectData = await createProjectInApi({ title: title.trim() });
+    const newProject = new Project(newProjectData.id, newProjectData.title);
+
     this.projectList.push(newProject);
-    this.projectId++;
-    this.saveToLocalStorage();
     return newProject;
   }
 
   getProjectById(projectId) {
-    return this.projectList.find((project) => project.id === Number(projectId));
+    return this.projectList.find(
+      (project) => String(project.id) === String(projectId),
+    );
   }
 
   getAllProjects() {
@@ -34,38 +55,30 @@ export class ProjectManager {
     return this.activeProjectId;
   }
 
-  updateProject(projectId, newTitle) {
+  async updateProject(projectId, newTitle) {
+    const formattedTitle = newTitle ? newTitle.trim() : "";
+    if (!formattedTitle) return null;
+
+    const updatedProjectData = await updateProjectInApi(projectId, {
+      title: formattedTitle,
+    });
+
     const project = this.getProjectById(projectId);
-    if (project && newTitle && newTitle.trim() !== "") {
-      project.title = newTitle.trim();
-      this.saveToLocalStorage();
+    if (project && updatedProjectData) {
+      project.title = updatedProjectData.title;
     }
+    return project;
   }
 
-  deleteProject(projectId) {
+  async deleteProject(projectId) {
+    await deleteProjectInApi(projectId);
+
     this.projectList = this.projectList.filter(
-      (project) => project.id !== Number(projectId),
+      (project) => String(project.id) !== String(projectId),
     );
+
     if (String(this.activeProjectId) === String(projectId)) {
       this.activeProjectId = "all";
-    }
-    this.saveToLocalStorage();
-  }
-
-  saveToLocalStorage() {
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(this.projectList));
-    localStorage.setItem(PROJECT_ID_KEY, this.projectId);
-  }
-
-  loadFromLocalStorage() {
-    const storedProjects = localStorage.getItem(PROJECTS_KEY);
-    if (storedProjects !== null) {
-      this.projectList = JSON.parse(storedProjects);
-    }
-
-    const lastProjectId = localStorage.getItem(PROJECT_ID_KEY);
-    if (lastProjectId !== null) {
-      this.projectId = Number(lastProjectId);
     }
   }
 }

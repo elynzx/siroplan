@@ -1,16 +1,87 @@
 import { Task } from "../models/Task.js";
 import { SubTask } from "../models/SubTask.js";
+import {
+  getTasksFromApi,
+  createTaskInApi,
+  updateTaskInApi,
+  updateTaskStatusInApi,
+  toggleSubTaskInApi,
+  deleteTaskInApi,
+} from "./taskApi.js";
 
-const TASKS_KEY = "tasks_key";
-const TASK_ID_KEY = "task_id_key";
+const TASK_STATUS = {
+  "To Do": "TO_DO",
+  "In Progress": "IN_PROGRESS",
+  "In Review": "IN_REVIEW",
+  Done: "DONE",
+};
+
+const TASK_STATUS_MAPPING = {
+  TO_DO: "To Do",
+  IN_PROGRESS: "In Progress",
+  IN_REVIEW: "In Review",
+  DONE: "Done",
+};
+
+const TASK_PRIORITY = {
+  Low: "LOW",
+  Medium: "MEDIUM",
+  High: "HIGH",
+};
+
+const TASK_PRIORITY_MAPPING = {
+  LOW: "Low",
+  MEDIUM: "Medium",
+  HIGH: "High",
+};
+
+function buildTaskFromApi(fetchedTask) {
+  const subTaskList = [];
+
+  if (Array.isArray(fetchedTask.subTasks)) {
+    for (const item of fetchedTask.subTasks) {
+      const subTask = new SubTask(item.description, item.completed, item.id);
+      subTaskList.push(subTask);
+    }
+  }
+
+  return new Task(
+    fetchedTask.id,
+    fetchedTask.title,
+    fetchedTask.description,
+    fetchedTask.projectId,
+    fetchedTask.assignee,
+    fetchedTask.deadline,
+    TASK_PRIORITY_MAPPING[fetchedTask.priority] || fetchedTask.priority,
+    TASK_STATUS_MAPPING[fetchedTask.status] || fetchedTask.status,
+    subTaskList,
+    fetchedTask.updatedAt,
+  );
+}
 
 export class TaskManager {
   constructor() {
     this.taskList = [];
-    this.taskId = 1;
   }
 
-  addTask(
+  async fetchTasks() {
+    try {
+      const apiTasks = await getTasksFromApi();
+
+      this.taskList = [];
+      for (const taskItem of apiTasks) {
+        const task = buildTaskFromApi(taskItem);
+        this.taskList.push(task);
+      }
+
+      return this.taskList;
+    } catch {
+      this.taskList = [];
+      return [];
+    }
+  }
+
+  async addTask(
     title,
     description,
     projectId,
@@ -19,29 +90,27 @@ export class TaskManager {
     priority,
     status,
     subTasks = [],
-    updatedAt,
   ) {
-    const newTask = new Task(
-      this.taskId,
-      title,
-      description,
-      projectId,
-      assignee,
-      deadline,
-      priority,
-      status,
-      subTasks,
-      updatedAt,
-    );
+    const taskToSend = {
+      title: title.trim(),
+      description: description.trim(),
+      projectId: projectId,
+      assignee: assignee.trim(),
+      deadline: deadline,
+      priority: TASK_PRIORITY[priority] || priority,
+      status: TASK_STATUS[status] || "TO_DO",
+      subTasks: subTasks,
+    };
+
+    const newTaskData = await createTaskInApi(taskToSend);
+    const newTask = buildTaskFromApi(newTaskData);
 
     this.taskList.push(newTask);
-    this.taskId++;
-    this.saveToLocalStorage();
     return newTask;
   }
 
   getTaskById(taskId) {
-    return this.taskList.find((task) => task.id === Number(taskId));
+    return this.taskList.find((task) => String(task.id) === String(taskId));
   }
 
   getAllTasks() {
@@ -54,20 +123,28 @@ export class TaskManager {
 
   getTasksWithProject(projectId) {
     return this.taskList.filter(
-      (task) => Number(task.project) === Number(projectId),
+      (task) => String(task.project) === String(projectId),
     );
   }
 
-  updateTaskStatus(taskId, newStatus) {
-    const task = this.getTaskById(taskId);
-    if (task) {
-      task.status = newStatus;
-      task.updatedAt = new Date().toISOString();
-      this.saveToLocalStorage();
+  async updateTaskStatus(taskId, newStatus) {
+    const statusForApi = TASK_STATUS[newStatus] || newStatus;
+
+    const updatedTaskStatusData = await updateTaskStatusInApi(taskId, {
+      status: statusForApi,
+    });
+
+    const updatedTask = buildTaskFromApi(updatedTaskStatusData);
+    const index = this.taskList.findIndex(
+      (task) => String(task.id) === String(taskId),
+    );
+    if (index !== -1) {
+      this.taskList[index] = updatedTask;
     }
+    return updatedTask;
   }
 
-  updateTaskData(
+  async updateTaskData(
     taskId,
     newTitle,
     newDescription,
@@ -76,84 +153,53 @@ export class TaskManager {
     newDeadline,
     newPriority,
     newStatus,
-    newSubTasks,
+    newSubTasks = [],
   ) {
-    const task = this.getTaskById(taskId);
-    if (task) {
-      task.title = newTitle || task.title;
-      task.description = newDescription || task.description;
-      task.project = newProjectId || task.project;
-      task.assignee = newAssignee || task.assignee;
-      task.deadline = newDeadline || task.deadline;
-      task.priority = newPriority || task.priority;
-      task.status = newStatus || task.status;
-      task.subTasks = newSubTasks || task.subTasks;
-      task.updatedAt = new Date().toISOString();
-      this.saveToLocalStorage();
+    const taskToSend = {
+      title: newTitle.trim(),
+      description: newDescription.trim(),
+      projectId: newProjectId,
+      assignee: newAssignee.trim(),
+      deadline: newDeadline,
+      priority: TASK_PRIORITY[newPriority] || newPriority,
+      status: TASK_STATUS[newStatus] || "TO_DO",
+      subTasks: newSubTasks,
+    };
+
+    const updatedTaskData = await updateTaskInApi(taskId, taskToSend);
+    const updatedTask = buildTaskFromApi(updatedTaskData);
+
+    const index = this.taskList.findIndex(
+      (task) => String(task.id) === String(taskId),
+    );
+    if (index !== -1) {
+      this.taskList[index] = updatedTask;
     }
+    return updatedTask;
   }
 
-  deleteTask(taskId) {
-    this.taskList = this.taskList.filter((task) => task.id !== Number(taskId));
-    this.saveToLocalStorage();
+  async deleteTask(taskId) {
+    await deleteTaskInApi(taskId);
+
+    this.taskList = this.taskList.filter(
+      (task) => String(task.id) !== String(taskId),
+    );
   }
 
-  /* SubTasks */
-  addSubtask(taskId, description, completed = false) {
+  async toggleSubtask(taskId, subtaskId) {
     const task = this.getTaskById(taskId);
-    if (!task || !description || description.trim() === "") {
+    if (!task) {
       return null;
     }
 
-    if (!Array.isArray(task.subTasks)) {
-      task.subTasks = [];
+    const updatedSubTask = await toggleSubTaskInApi(subtaskId);
+    const subtask = task.subTasks.find(
+      (st) => String(st.id) === String(subtaskId),
+    );
+
+    if (subtask && updatedSubTask) {
+      subtask.completed = updatedSubTask.completed;
     }
-
-    const newSubtask = new SubTask(description.trim(), Boolean(completed));
-    task.subTasks.push(newSubtask);
-    this.saveToLocalStorage();
-    return newSubtask;
-  }
-
-  toggleSubtask(taskId, subtaskId) {
-    const task = this.getTaskById(taskId);
-    if (!task || !Array.isArray(task.subTasks)) {
-      return null;
-    }
-
-    const subtask = task.subTasks.find((subTask) => subTask.id === subtaskId);
-    if (!subtask) {
-      return null;
-    }
-
-    subtask.completed = !subtask.completed;
-    this.saveToLocalStorage();
     return subtask;
-  }
-
-  deleteSubtask(taskId, subtaskId) {
-    const task = this.getTaskById(taskId);
-    if (!task || !Array.isArray(task.subTasks)) {
-      return;
-    }
-    task.subTasks = task.subTasks.filter((subtask) => subtask.id !== subtaskId);
-    this.saveToLocalStorage();
-  }
-
-  saveToLocalStorage() {
-    localStorage.setItem(TASKS_KEY, JSON.stringify(this.taskList));
-    localStorage.setItem(TASK_ID_KEY, this.taskId);
-  }
-
-  loadFromLocalStorage() {
-    const storedTasks = localStorage.getItem(TASKS_KEY);
-    if (storedTasks !== null) {
-      this.taskList = JSON.parse(storedTasks);
-    }
-
-    const lastTaskId = localStorage.getItem(TASK_ID_KEY);
-    if (lastTaskId !== null) {
-      this.taskId = Number(lastTaskId);
-    }
   }
 }
