@@ -1,3 +1,18 @@
+export function setActiveSidebarView(viewName) {
+  const menuItems = document.querySelectorAll(".sidebar-menu .menu-item");
+  if (!menuItems) return;
+
+  menuItems.forEach((item) => {
+    const href = item.getAttribute("href");
+    const itemView = href ? href.replace("#", "") : "";
+    if (itemView === viewName) {
+      item.classList.add("active");
+    } else {
+      item.classList.remove("active");
+    }
+  });
+}
+
 export function initSidebar(onNavigate = null) {
   const sidebar = document.getElementById("sidebarAside");
   const backdrop = document.getElementById("sidebarBackdrop");
@@ -35,8 +50,9 @@ export function initSidebar(onNavigate = null) {
       item.classList.add("active");
       closeSidebar();
 
-      const targetView = item.getAttribute("href")?.replace("#", "") || "kanban";
-      if (typeof onNavigate === "function") {
+      const href = item.getAttribute("href");
+      const targetView = href ? href.replace("#", "") : "kanban";
+      if (onNavigate) {
         onNavigate(targetView, event);
       }
     });

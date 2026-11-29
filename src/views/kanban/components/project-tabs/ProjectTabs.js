@@ -1,15 +1,12 @@
 import { renderProjectModal } from "../project-modal/ProjectModal.js";
 
-/**
- * Renders the project navigation tabs, mobile dropdown and manages click/edit events.
- *
- * @param {Object} projectManager - The ProjectManager instance.
- * @param {Function|null} [onSelectProject=null] - Optional callback function invoked when a project tab is selected.
- * @returns {void}
- */
 export function renderProjectTabs(projectManager, onSelectProject = null) {
   const tabsContainer = document.querySelector(".tabs-wrapper");
   if (!tabsContainer) return;
+
+  if (typeof onSelectProject === "function") {
+    projectManager._onSelectProject = onSelectProject;
+  }
 
   const allProjects = projectManager.getAllProjects();
   const activeId = projectManager.getActiveProject();
@@ -19,7 +16,6 @@ export function renderProjectTabs(projectManager, onSelectProject = null) {
     activeProject = projectManager.getProjectById(activeId);
   }
 
-  // Build Desktop Tabs HTML
   let allTabActiveClass = "";
   if (activeId === "all") {
     allTabActiveClass = "active";
@@ -45,7 +41,6 @@ export function renderProjectTabs(projectManager, onSelectProject = null) {
     `;
   });
 
-  // Build mobile dropdown Menu HTML
   let mobileTabLabel = "Select Project";
   if (activeProject) {
     mobileTabLabel = activeProject.title;
@@ -100,7 +95,6 @@ export function renderProjectTabs(projectManager, onSelectProject = null) {
 
   tabsContainer.innerHTML = tabsHTML;
 
-  // Selection Helper Function
   const selectProject = (selectedId) => {
     projectManager.setActiveProject(selectedId);
     renderProjectTabs(projectManager, onSelectProject);
@@ -110,7 +104,6 @@ export function renderProjectTabs(projectManager, onSelectProject = null) {
     }
   };
 
-  // Listeners for Desktop Tabs
   const desktopTabs = tabsContainer.querySelectorAll(
     ".tab-btn-all, .tab-btn-item",
   );
@@ -130,7 +123,6 @@ export function renderProjectTabs(projectManager, onSelectProject = null) {
     });
   });
 
-  // Listeners for Mobile Dropdown Menu
   const mobileTabBtn = tabsContainer.querySelector("#mobileProjectTabBtn");
   const mobileMenu = tabsContainer.querySelector("#mobileProjectMenu");
 

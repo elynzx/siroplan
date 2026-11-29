@@ -1,22 +1,27 @@
 import { formatDate } from "../../../../utils/formatter.js";
 
 export function createTaskCardHTML(task, projectManager) {
-  const formattedDate = formatDate(task.deadline);
+  if (!task || !projectManager) {
+    return "";
+  }
+
+  const formattedDate = task.deadline ? formatDate(task.deadline) : "";
 
   const project = projectManager.getProjectById(task.project);
-  const projectName = project ? project.title : "No Name";
+  const projectName = project && project.title ? project.title : "No Name";
 
   let subTasks = [];
   if (Array.isArray(task.subTasks)) {
     subTasks = task.subTasks;
   }
 
-  // Build checklist HTML if subtasks exist
   let checklistHTML = "";
   if (subTasks.length > 0) {
     let subtasksItemsHTML = "";
 
     subTasks.forEach((subtask) => {
+      if (!subtask) return;
+
       let isCheckedClass = "";
       if (subtask.completed) {
         isCheckedClass = "checked";
@@ -52,7 +57,7 @@ export function createTaskCardHTML(task, projectManager) {
 
   let priorityClass = "medium";
   if (task.priority) {
-    priorityClass = task.priority.toLowerCase();
+    priorityClass = String(task.priority).toLowerCase();
   }
 
   return `

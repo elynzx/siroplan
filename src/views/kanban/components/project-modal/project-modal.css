@@ -1,6 +1,8 @@
-/* =========================================================
-   Project Modal Specific Styles
-   ========================================================= */
+/**
+ * @file project-modal.css
+ * @description Project Modal Specific Layout & Container
+ */
+
 
 #projectModal {
   position: fixed;
@@ -11,4 +13,6 @@
 .modal-project {
   max-width: 480px;
   height: auto;
+  background-color: var(--bg-app);
+  color: var(--text-heading);
 }

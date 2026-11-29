@@ -1,22 +1,41 @@
 import { Project } from "../models/Project.js";
+import {
+  getProjectsFromApi,
+  createProjectInApi,
+  updateProjectInApi,
+  deleteProjectInApi,
+} from "./projectApi.js";
 
 export class ProjectManager {
   constructor() {
     this.projectList = [];
-    this.projectId = 1;
     this.activeProjectId = "all";
   }
 
-  addProject(title) {
-    const newProject = new Project(this.projectId, title);
+  async fetchProjects() {
+    const apiProjects = await getProjectsFromApi();
+
+    this.projectList = [];
+    for (const projectItem of apiProjects) {
+      const project = new Project(projectItem.id, projectItem.title);
+      this.projectList.push(project);
+    }
+
+    return this.projectList;
+  }
+
+  async addProject(title) {
+    const newProjectData = await createProjectInApi({ title: title.trim() });
+    const newProject = new Project(newProjectData.id, newProjectData.title);
+
     this.projectList.push(newProject);
-    this.projectId++;
-    this.saveToLocalStorage();
     return newProject;
   }
 
   getProjectById(projectId) {
-    return this.projectList.find((project) => project.id === Number(projectId));
+    return this.projectList.find(
+      (project) => String(project.id) === String(projectId),
+    );
   }
 
   getAllProjects() {
@@ -31,38 +50,30 @@ export class ProjectManager {
     return this.activeProjectId;
   }
 
-  updateProject(projectId, newTitle) {
+  async updateProject(projectId, newTitle) {
+    const formattedTitle = newTitle ? newTitle.trim() : "";
+    if (!formattedTitle) return null;
+
+    const updatedProjectData = await updateProjectInApi(projectId, {
+      title: formattedTitle,
+    });
+
     const project = this.getProjectById(projectId);
-    if (project && newTitle && newTitle.trim() !== "") {
-      project.title = newTitle.trim();
-      this.saveToLocalStorage();
+    if (project && updatedProjectData) {
+      project.title = updatedProjectData.title;
     }
+    return project;
   }
 
-  deleteProject(projectId) {
+  async deleteProject(projectId) {
+    await deleteProjectInApi(projectId);
+
     this.projectList = this.projectList.filter(
-      (project) => project.id !== Number(projectId),
+      (project) => String(project.id) !== String(projectId),
     );
+
     if (String(this.activeProjectId) === String(projectId)) {
       this.activeProjectId = "all";
-    }
-    this.saveToLocalStorage();
-  }
-
-  saveToLocalStorage() {
-    localStorage.setItem("projects_key", JSON.stringify(this.projectList));
-    localStorage.setItem("project_id_key", this.projectId);
-  }
-
-  loadFromLocalStorage() {
-    const storedProjects = localStorage.getItem("projects_key");
-    if (storedProjects !== null) {
-      this.projectList = JSON.parse(storedProjects);
-    }
-
-    const lastProjectId = localStorage.getItem("project_id_key");
-    if (lastProjectId !== null) {
-      this.projectId = Number(lastProjectId);
     }
   }
 }

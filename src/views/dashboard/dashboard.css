@@ -1,7 +1,128 @@
-.dashboard-view {
+.dashboard-container {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  gap: 16px;
+  min-height: 0;
+  overflow: hidden;
+  gap: 20px;
+}
+
+.dashboard-header {
+  background-color: var(--bg-app);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--border-main);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.dashboard-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+.dashboard-body-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--bg-app);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--border-main);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 22px 26px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dashboard-overview-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.dashboard-panel {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dashboard-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: var(--border-dashed);
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.dashboard-panel-header h2 {
+  font-family: var(--font-title);
+  font-size: 18px;
+  color: var(--text-heading);
+  margin: 0;
+}
+
+.status-dot-accent {
+  background-color: var(--accent-primary);
+}
+
+.status-dot-inprogress {
+  background-color: var(--dot-inprogress);
+}
+
+.dashboard-projects-list,
+.dashboard-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-surface-alt) transparent;
+}
+
+@media (max-width: 900px) {
+  .dashboard-container {
+    gap: 10px;
+  }
+
+  .dashboard-header {
+    padding: 14px;
+    margin-top: 8px;
+  }
+
+  .dashboard-header .brand-text {
+    display: none;
+  }
+
+  .dashboard-body-section {
+    padding: 14px;
+  }
+
+  .dashboard-overview-section {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,5 +1,5 @@
 import { validateTaskForm } from "../../../../utils/validation.js";
-import { renderKanbanView } from "../../KanbanView.js";
+import { renderKanbanView } from "../../Kanban.js";
 import {
   initProjectDropdown,
   setSelectedProject,
@@ -11,9 +11,8 @@ import {
 import { initSubtaskChecklist } from "./components/SubtaskChecklist.js";
 
 function createTaskModalHTML(projectManager, initialProjectId = "") {
-  const projects = projectManager.getAllProjects();
+  const projects = projectManager ? projectManager.getAllProjects() : [];
 
-  // Find initial project
   let selectedProject = projects.find(
     (project) => String(project.id) === String(initialProjectId),
   );
@@ -156,23 +155,23 @@ function createTaskModalHTML(projectManager, initialProjectId = "") {
   `;
 }
 
-/**
- * Creates, populates, and attaches event listeners to the Task Modal for creation or editing.
- *
- * @param {Object} taskManager - The TaskManager instance.
- * @param {Object} projectManager - The ProjectManager instance.
- * @param {Object|null} [taskToEdit=null] - The optional task object to populate when editing.
- * @returns {void}
- */
 export function renderTaskModal(
   taskManager,
   projectManager,
   taskToEdit = null,
 ) {
+  if (!taskManager || !projectManager) {
+    return;
+  }
+
+  const existingModal = document.getElementById("taskModal");
+  if (existingModal) {
+    existingModal.remove();
+  }
+
   const modalContainer = document.createElement("div");
   modalContainer.id = "taskModal";
 
-  // Determine initial project selection
   const activeProjectId = projectManager.getActiveProject();
   let initialProjectId = "";
 
@@ -188,7 +187,6 @@ export function renderTaskModal(
   );
   document.body.appendChild(modalContainer);
 
-  // Initialize submodules
   initProjectDropdown(modalContainer, projectManager);
   initPriorityBadges(modalContainer);
 
@@ -199,7 +197,6 @@ export function renderTaskModal(
     existingSubtasks,
   );
 
-  // Input references
   const titleInput = document.getElementById("task-title");
   const descInput = document.getElementById("task-desc");
   const assigneeInput = document.getElementById("task-assignee");
@@ -207,7 +204,6 @@ export function renderTaskModal(
   const projectInput = document.getElementById("task-project");
   const priorityInput = document.getElementById("task-priority");
 
-  // Populate data if editing an existing task
   if (taskToEdit) {
     const modalTitle = document.querySelector("#taskModal .title");
     if (modalTitle) {
@@ -219,10 +215,10 @@ export function renderTaskModal(
       submitBtn.innerHTML = '<i class="hn hn-check-solid"></i> Save Changes';
     }
 
-    titleInput.value = taskToEdit.title;
-    descInput.value = taskToEdit.description;
-    assigneeInput.value = taskToEdit.assignee;
-    dateInput.value = taskToEdit.deadline;
+    if (titleInput) titleInput.value = taskToEdit.title;
+    if (descInput) descInput.value = taskToEdit.description;
+    if (assigneeInput) assigneeInput.value = taskToEdit.assignee;
+    if (dateInput) dateInput.value = taskToEdit.deadline;
 
     setSelectedProject(modalContainer, projectManager, taskToEdit.project);
     setSelectedPriority(modalContainer, taskToEdit.priority || "Medium");
@@ -234,61 +230,67 @@ export function renderTaskModal(
 
   const closeModal = () => modalContainer.remove();
 
-  document.getElementById("closeTask").addEventListener("click", closeModal);
-  document
-    .getElementById("closeTaskCancel")
-    .addEventListener("click", closeModal);
+  const closeBtn = document.getElementById("closeTask");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeModal);
+  }
 
-  // Handle form submission
-  document
-    .getElementById("formModalTask")
-    .addEventListener("submit", (event) => {
-      event.preventDefault();
+  const cancelBtn = document.getElementById("closeTaskCancel");
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", closeModal);
+  }
 
-      const taskTitle = titleInput.value;
-      const taskDescription = descInput.value;
-      const project = projectInput.value;
-      const taskAssignee = assigneeInput.value;
-      const taskDeadline = dateInput.value;
-      const taskPriority = priorityInput.value;
+  const form = document.getElementById("formModalTask");
+  if (!form) {
+    return;
+  }
 
-      let taskStatus = "To Do";
-      if (taskToEdit && taskToEdit.status) {
-        taskStatus = taskToEdit.status;
-      }
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-      // Clear previous error messages
-      modalContainer.querySelectorAll(".error-message").forEach((err) => {
-        err.textContent = "";
+    const taskTitle = titleInput ? titleInput.value : "";
+    const taskDescription = descInput ? descInput.value : "";
+    const project = projectInput ? projectInput.value : "";
+    const taskAssignee = assigneeInput ? assigneeInput.value : "";
+    const taskDeadline = dateInput ? dateInput.value : "";
+    const taskPriority = priorityInput ? priorityInput.value : "Medium";
+
+    let taskStatus = "To Do";
+    if (taskToEdit && taskToEdit.status) {
+      taskStatus = taskToEdit.status;
+    }
+
+    modalContainer.querySelectorAll(".error-message").forEach((err) => {
+      err.textContent = "";
+    });
+
+    const validationResult = validateTaskForm(
+      taskTitle,
+      taskDescription,
+      project,
+      taskAssignee,
+      taskDeadline,
+      taskPriority,
+      taskStatus,
+    );
+
+    if (!validationResult.isFormValid) {
+      Object.keys(validationResult.errors).forEach((formErrorType) => {
+        const errorMessage = modalContainer.querySelector(
+          `#error-${formErrorType}`,
+        );
+        if (errorMessage) {
+          errorMessage.textContent = validationResult.errors[formErrorType];
+        }
       });
+      return;
+    }
 
-      // Validate form inputs
-      const validationResult = validateTaskForm(
-        taskTitle,
-        taskDescription,
-        project,
-        taskAssignee,
-        taskDeadline,
-        taskPriority,
-        taskStatus,
-      );
+    const validSubtasks = getFinalSubtasks();
 
-      if (!validationResult.isFormValid) {
-        Object.keys(validationResult.errors).forEach((formErrorType) => {
-          const errorMessage = modalContainer.querySelector(
-            `#error-${formErrorType}`,
-          );
-          if (errorMessage) {
-            errorMessage.textContent = validationResult.errors[formErrorType];
-          }
-        });
-        return;
-      }
-
-      const validSubtasks = getFinalSubtasks();
-
+    try {
       if (taskToEdit) {
-        taskManager.updateTaskData(
+        await taskManager.updateTaskData(
           taskToEdit.id,
           taskTitle,
           taskDescription,
@@ -300,7 +302,7 @@ export function renderTaskModal(
           validSubtasks,
         );
       } else {
-        taskManager.addTask(
+        await taskManager.addTask(
           taskTitle,
           taskDescription,
           project,
@@ -312,7 +314,13 @@ export function renderTaskModal(
         );
       }
 
-      renderKanbanView(taskManager, projectManager);
+      if (document.querySelector(".board-container")) {
+        renderKanbanView(taskManager, projectManager);
+      }
+
       closeModal();
-    });
+    } catch (error) {
+      console.error(error);
+    }
+  });
 }

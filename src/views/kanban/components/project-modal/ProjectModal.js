@@ -1,4 +1,5 @@
 import { renderProjectTabs } from "../project-tabs/ProjectTabs.js";
+import { renderKanbanView } from "../../Kanban.js";
 
 function createProjectModalHTML() {
   return `
@@ -45,19 +46,20 @@ function createProjectModalHTML() {
   `;
 }
 
-/**
- * Creates, populates, and attaches event listeners to the Project Modal for creation or editing.
- *
- * @param {Object} projectManager - The ProjectManager instance.
- * @param {Object|null} [projectToEdit=null] - The optional project object to populate when editing.
- * @param {Function|null} [onProjectSave=null] - Optional callback function triggered after saving a project.
- * @returns {void}
- */
 export function renderProjectModal(
   projectManager,
   projectToEdit = null,
-  onProjectSave = null,
+  taskManager = null,
 ) {
+  if (!projectManager) {
+    return;
+  }
+
+  const existingModal = document.getElementById("projectModal");
+  if (existingModal) {
+    existingModal.remove();
+  }
+
   const modalContainer = document.createElement("div");
   modalContainer.id = "projectModal";
 
@@ -82,7 +84,9 @@ export function renderProjectModal(
       submitBtn.innerHTML = '<i class="hn hn-check-solid"></i> Save Changes';
     }
 
-    projectInput.value = projectToEdit.title;
+    if (projectInput) {
+      projectInput.value = projectToEdit.title;
+    }
   }
 
   if (projectInput) {
@@ -91,33 +95,50 @@ export function renderProjectModal(
 
   const closeModal = () => modalContainer.remove();
 
-  document.getElementById("closeProject").addEventListener("click", closeModal);
-  document
-    .getElementById("closeProjectCancel")
-    .addEventListener("click", closeModal);
+  const closeBtn = document.getElementById("closeProject");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeModal);
+  }
 
-  // Form submission handler
-  document
-    .getElementById("formModalProject")
-    .addEventListener("submit", function (event) {
-      event.preventDefault();
+  const cancelBtn = document.getElementById("closeProjectCancel");
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", closeModal);
+  }
 
-      const projectName = projectInput.value.trim();
-      if (!projectName) return;
+  const form = document.getElementById("formModalProject");
+  if (!form) {
+    return;
+  }
 
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const projectName = projectInput ? projectInput.value.trim() : "";
+    if (!projectName) return;
+
+    try {
       if (projectToEdit) {
-        projectManager.updateProject(projectToEdit.id, projectName);
+        await projectManager.updateProject(projectToEdit.id, projectName);
       } else {
-        projectManager.addProject(projectName);
+        await projectManager.addProject(projectName);
       }
 
-      // Refresh UI components
-      renderProjectTabs(projectManager);
+      if (document.querySelector(".tabs-wrapper")) {
+        renderProjectTabs(
+          projectManager,
+          projectManager._onSelectProject || null,
+        );
+      }
 
-      if (typeof onProjectSave === "function") {
-        onProjectSave();
+      if (typeof projectManager._onSelectProject === "function") {
+        projectManager._onSelectProject(projectManager.getActiveProject());
+      } else if (taskManager && document.querySelector(".board-container")) {
+        renderKanbanView(taskManager, projectManager);
       }
 
       closeModal();
-    });
+    } catch (error) {
+      console.error(error);
+    }
+  });
 }

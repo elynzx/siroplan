@@ -1,45 +1,99 @@
 import { TaskManager } from "./services/TaskManager.js";
 import { ProjectManager } from "./services/ProjectManager.js";
-import { initSplashScreen } from "./components/splash/SplashScreen.js";
-import { initSidebar } from "./components/sidebar/Sidebar.js";
-import { initPomodoroTimer } from "./components/pomodoro/PomodoroTimer.js";
-import { renderProjectModal } from "./views/kanban/components/project-modal/ProjectModal.js";
-import { renderTaskModal } from "./views/kanban/components/task-modal/TaskModal.js";
-import { renderProjectTabs } from "./views/kanban/components/project-tabs/ProjectTabs.js";
-import { renderKanbanView } from "./views/kanban/KanbanView.js";
+import { ThemeManager } from "./services/ThemeManager.js";
+import {
+  setSplashMessage,
+  finishSplashScreen,
+} from "./components/splash/SplashScreen.js";
+import {
+  initSidebar,
+  setActiveSidebarView,
+} from "./components/sidebar/Sidebar.js";
+import { initPomodoroTimer } from "./components/pomodoro/Pomodoro.js";
+import { initThemeSettings } from "./components/theme/Theme.js";
+import { initDashboardView } from "./views/dashboard/Dashboard.js";
+import { initProjectsView } from "./views/projects/Projects.js";
+import { initKanbanView } from "./views/kanban/Kanban.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  initSplashScreen();
-  initSidebar();
-  initPomodoroTimer();
+async function waitForServerAndLoadData(projectManager, taskManager) {
+  let serverIsAwake = false;
+
+  while (!serverIsAwake) {
+    try {
+      await Promise.all([
+        projectManager.fetchProjects(),
+        taskManager.fetchTasks(),
+      ]);
+      serverIsAwake = true;
+    } catch {
+      setSplashMessage(
+        "Hang tight with Siro while the server wakes up",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async function () {
+  const splashStartTime = Date.now();
 
   const taskManager = new TaskManager();
   const projectManager = new ProjectManager();
+  const themeManager = new ThemeManager();
 
-  projectManager.loadFromLocalStorage();
-  taskManager.loadFromLocalStorage();
+  themeManager.loadFromLocalStorage();
 
-  const btnProject = document.getElementById("btnProject");
-  const btnTask = document.getElementById("btnTask");
-  const btnTaskMobile = document.getElementById("btnTaskMobile");
+  await waitForServerAndLoadData(projectManager, taskManager);
 
-  const openNewTaskModal = () => renderTaskModal(taskManager, projectManager);
-  const refreshKanban = () => renderKanbanView(taskManager, projectManager);
+  const mainContent = document.getElementById("mainContent");
 
-  if (btnProject) {
-    btnProject.addEventListener("click", () =>
-      renderProjectModal(projectManager),
-    );
+  function showView(viewName) {
+    if (!mainContent) {
+      return;
+    }
+
+    setActiveSidebarView(viewName);
+
+    switch (viewName) {
+      case "projects":
+        initProjectsView(
+          mainContent,
+          projectManager,
+          taskManager,
+          function () {
+            showView("kanban");
+          },
+        );
+        break;
+
+      case "kanban":
+        initKanbanView(mainContent, taskManager, projectManager);
+        break;
+
+      case "dashboard":
+      default:
+        initDashboardView(
+          mainContent,
+          projectManager,
+          taskManager,
+          function () {
+            showView("kanban");
+          },
+        );
+        break;
+    }
   }
 
-  if (btnTask) {
-    btnTask.addEventListener("click", openNewTaskModal);
-  }
+  initSidebar(function (targetView, event) {
+    if (event) {
+      event.preventDefault();
+    }
+    showView(targetView);
+  });
 
-  if (btnTaskMobile) {
-    btnTaskMobile.addEventListener("click", openNewTaskModal);
-  }
+  initPomodoroTimer();
+  initThemeSettings(themeManager);
 
-  renderProjectTabs(projectManager, refreshKanban);
-  refreshKanban();
+  showView("dashboard");
+  await finishSplashScreen(splashStartTime);
 });

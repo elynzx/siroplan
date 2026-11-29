@@ -1,3 +1,8 @@
+/**
+ * @file kanban.css
+ * @description Kanban board layout, header mascot & column styles
+ */
+
 .board-container {
   display: flex;
   flex-direction: column;
@@ -9,6 +14,9 @@
 }
 
 .board-header {
+  background-color: var(--bg-app);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: var(--radius-sm);
   border: var(--border-main);
   box-shadow: var(--shadow-md);
@@ -65,42 +73,6 @@
   animation: catPointFrame2 3.4s infinite steps(1);
 }
 
-@keyframes catPointFrame1 {
-  0%,
-  34%,
-  43.1%,
-  74%,
-  81.1%,
-  86%,
-  93.1%,
-  100% {
-    opacity: 1;
-  }
-  34.1%,
-  74.1%,
-  86.1% {
-    opacity: 0;
-  }
-}
-
-@keyframes catPointFrame2 {
-  0%,
-  34%,
-  43.1%,
-  74%,
-  81.1%,
-  86%,
-  93.1%,
-  100% {
-    opacity: 0;
-  }
-  34.1%,
-  74.1%,
-  86.1% {
-    opacity: 1;
-  }
-}
-
 .brand-text {
   flex: 1;
   min-width: 0;
@@ -134,7 +106,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background-color: var(--color-canvas);
+  background-color: var(--bg-app);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: var(--border-main);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
@@ -158,7 +132,7 @@
 .subtitle-tasks {
   font-family: var(--font-main);
   font-size: 13px;
-  color: var(--color-text);
+  color: var(--text-body);
 }
 
 .kanban-board-layout {
@@ -172,7 +146,7 @@
 }
 
 .kanban-column {
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border-radius: var(--radius-sm);
   padding: 16px;
   box-shadow: var(--shadow-md);
@@ -188,8 +162,8 @@
 }
 
 .kanban-column.is-drag-over {
-  background-color: var(--color-bg);
-  border: 2px dashed var(--color-secondary);
+  background-color: var(--bg-app);
+  border: 2px dashed var(--accent-primary);
 }
 
 .column-header {
@@ -205,7 +179,7 @@
 .column-header h3 {
   font-family: var(--font-title);
   font-size: 18px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   flex-grow: 1;
 }
 
@@ -230,7 +204,7 @@
 }
 
 .tasks-count-badge {
-  background-color: var(--color-primary);
+  background-color: var(--bg-surface-alt);
   border-radius: 5px;
   width: 22px;
   height: 22px;
@@ -240,7 +214,7 @@
   font-family: var(--font-title);
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
 }
 
 .cards-dropzone {
@@ -253,7 +227,7 @@
   overflow-x: hidden;
   padding: 2px 4px 4px 2px;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent;
+  scrollbar-color: var(--bg-surface-alt) transparent;
 }
 
 .cards-dropzone::-webkit-scrollbar {
@@ -261,7 +235,7 @@
 }
 
 .cards-dropzone::-webkit-scrollbar-thumb {
-  background-color: var(--color-primary);
+  background-color: var(--bg-surface-alt);
   border-radius: 10px;
 }
 
