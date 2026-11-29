@@ -12,6 +12,7 @@
 @import url("../components/splash/splash.css");
 @import url("../components/sidebar/sidebar.css");
 @import url("../components/pomodoro/pomodoro.css");
+@import url("../components/theme/theme.css");
 
 @import url("../views/kanban/kanban.css");
 @import url("../views/kanban/components/progress-bar/progress-bar.css");
@@ -21,4 +22,6 @@
 @import url("../views/kanban/components/task-modal/task-modal.css");
 
 @import url("../views/dashboard/dashboard.css");
+@import url("../views/dashboard/components/dashboard-cards/dashboard-card.css");
 @import url("../views/projects/projects.css");
+@import url("../views/projects/components/project-card/project-card.css");

@@ -1,25 +1,15 @@
-/**
- * @file tokens.css
- * @description Global Design System Primitives for Siro Plan.
- * Defines theme-agnostic layout tokens
- */
-
 :root {
-  /* Typography */
   --font-title: "Baloo 2", sans-serif;
   --font-main: "Nunito", sans-serif;
 
-  /* Border Radius */
   --radius-sm: 12px;
   --radius-md: 17px;
   --radius-xl: 22px;
 
-  /* Structural Borders */
   --border-main: 1.5px solid var(--border-color);
   --border-input: 1.5px solid var(--text-heading);
   --border-dashed: 1.5px dashed var(--border-color);
 
-  /* Elevation & Motion */
   --shadow-md: 0px 4px 10px rgba(77, 72, 81, 0.08);
   --transition-fast: all 0.2s ease;
   --transition-bounce:
