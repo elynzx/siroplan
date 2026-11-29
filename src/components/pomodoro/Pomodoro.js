@@ -1,14 +1,13 @@
-import { renderPomodoro } from "./pomodoroView.js";
+import { renderPomodoro } from "./PomodoroView.js";
 import { PomodoroStorage } from "../../services/PomodoroStorage.js";
 
 export function initPomodoroTimer() {
-  // Init DOM & storage
+
   const pomodoroContainer = document.getElementById("pomodoroContainer");
   renderPomodoro(pomodoroContainer);
 
   const storage = new PomodoroStorage();
 
-  // DOM elements
   const modeTabs = document.querySelectorAll(
     ".pomodoro-container .timer-option p",
   );
@@ -26,7 +25,6 @@ export function initPomodoroTimer() {
 
   if (!modeTabs.length || !timeDisplay) return;
 
-  // Constants & state
   const DURATIONS = {
     Pomodoro: 25 * 60,
     "Short Break": 5 * 60,
@@ -38,7 +36,6 @@ export function initPomodoroTimer() {
   let completedPomodoros = 0;
   let timerInterval = null;
 
-  // State persistence
   function savePomodoroState() {
     storage.save({
       currentMode,
@@ -67,7 +64,6 @@ export function initPomodoroTimer() {
     }
   }
 
-  // Formatting & UI updates
   function formatTime(seconds) {
     const mins = Math.floor(seconds / 60)
       .toString()
@@ -80,28 +76,23 @@ export function initPomodoroTimer() {
     const isRunning = timerInterval !== null;
     const isInitialTime = remainingTime === DURATIONS[currentMode];
 
-    // Format Clock
     timeDisplay.textContent = formatTime(remainingTime);
 
-    // Start/Resume button
     if (btnStart) {
       btnStart.disabled = isRunning;
       const label = !isRunning && !isInitialTime ? "Resume" : "Start";
       btnStart.innerHTML = `<i class="hn hn-play-solid"></i> ${label}`;
     }
 
-    // Pause & Reset buttons
     if (btnPause) btnPause.disabled = !isRunning;
     if (btnReset) btnReset.disabled = isInitialTime;
 
-    // Tabs
     modeTabs.forEach((tab) => {
       const mode = tab.textContent.trim();
       tab.classList.toggle("active", mode === currentMode);
       tab.classList.toggle("is-running", mode === currentMode && isRunning);
     });
 
-    // Status message
     if (statusDisplay) {
       if (isRunning) {
         statusDisplay.textContent =
@@ -128,7 +119,6 @@ export function initPomodoroTimer() {
     }
   }
 
-  // Timer logic
   function stopTimer() {
     if (timerInterval) {
       clearInterval(timerInterval);
