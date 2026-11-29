@@ -1,3 +1,8 @@
+/**
+ * @file button.css
+ * @description Standardized Button Variants.
+ */
+
 .btn {
   font-family: var(--font-title);
   font-weight: 700;
@@ -27,35 +32,38 @@
   transform: translateY(1px);
 }
 
+/* Primary Action Button */
 .btn-primary {
-  background-color: var(--color-secondary);
-  color: var(--color-surface);
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
   border: var(--border-main);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-tertiary);
-  color: var(--color-surface);
+  background-color: var(--accent-primary-hover);
+  color: var(--text-on-accent);
   transform: translateY(-2px);
 }
 
+/* Secondary Outline/Surface Button */
 .btn-secondary {
-  background-color: var(--color-surface);
-  color: var(--color-tertiary);
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
   border: var(--border-main);
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-primary);
-  color: var(--color-tertiary);
+  background-color: var(--accent-soft);
+  color: var(--text-heading);
   transform: translateY(-2px);
 }
 
+/* Ghost Text Button */
 .btn-ghost {
   font-family: var(--font-title);
   font-weight: 700;
   font-size: 15px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   background-color: transparent;
   border: none;
   padding: 0 14px;
@@ -69,25 +77,26 @@
 }
 
 .btn-ghost:hover {
-  color: var(--color-secondary);
+  color: var(--accent-primary);
   transform: translateY(-2px);
 }
 
+/* Compact Icon Button */
 .btn-small {
   width: 28px;
   height: 28px;
   padding: 0;
   border-radius: 8px;
-  background-color: var(--color-bg);
-  color: var(--color-tertiary);
-  border: 1px solid var(--color-primary);
+  background-color: var(--bg-app);
+  color: var(--text-heading);
+  border: 1px solid var(--bg-surface-alt);
   font-size: 13px;
   flex-shrink: 0;
 }
 
 .btn-small:hover {
-  background-color: var(--color-secondary);
-  color: var(--color-surface);
-  border-color: var(--color-secondary);
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
   transform: translateY(-1px);
 }

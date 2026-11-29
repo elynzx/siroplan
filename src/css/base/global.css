@@ -1,3 +1,9 @@
+/**
+ * @file global.css
+ * @description Global Reset, Root Application Layout & Typography Primitives.
+ * Uses semantic background, ambient glow, and typography tokens.
+ */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,14 +11,18 @@
 }
 
 .app-layout {
-  background-color: var(--color-canvas);
+  background-color: var(--bg-canvas);
   background-image:
     radial-gradient(
-      circle at 18% 22%,
-      rgba(255, 255, 255, 0.55) 0%,
-      transparent 45%
+      circle at 15% 20%,
+      var(--ambient-glow-1) 0%,
+      transparent 52%
     ),
-    radial-gradient(circle at 82% 78%, var(--dot-inreview) 0%, transparent 42%);
+    radial-gradient(
+      circle at 85% 80%,
+      var(--ambient-glow-2) 0%,
+      transparent 50%
+    );
 
   font-family: "Karla", sans-serif;
   font-size: 12px;
@@ -56,7 +66,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 12px;
-    background-color: var(--color-surface);
+    background-color: var(--bg-surface);
     border: var(--border-main);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-md);
@@ -67,18 +77,18 @@
     font-family: var(--font-title);
     font-size: 18px;
     font-weight: 800;
-    color: var(--color-tertiary);
+    color: var(--text-heading);
   }
 }
 
 .title {
   font-family: var(--font-title);
   font-size: 24px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
 }
 
 .subtitle {
   font-size: 14px;
-  color: var(--color-text);
+  color: var(--text-body);
   margin-bottom: 16px;
 }
