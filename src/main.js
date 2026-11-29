@@ -2,7 +2,7 @@ import { TaskManager } from "./services/TaskManager.js";
 import { ProjectManager } from "./services/ProjectManager.js";
 import { initSplashScreen } from "./components/splash/SplashScreen.js";
 import { initSidebar } from "./components/sidebar/Sidebar.js";
-import { initPomodoroTimer } from "./components/pomodoro/PomodoroTimer.js";
+import { initPomodoroTimer } from "./components/pomodoro/Pomodoro.js";
 import { renderProjectModal } from "./views/kanban/components/project-modal/ProjectModal.js";
 import { renderTaskModal } from "./views/kanban/components/task-modal/TaskModal.js";
 import { renderProjectTabs } from "./views/kanban/components/project-tabs/ProjectTabs.js";

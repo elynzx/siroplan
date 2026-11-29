@@ -284,7 +284,6 @@
 .sidebar-footer {
   width: 100%;
   background-color: var(--bg-surface-alt);
-  border: var(--border-dashed);
   border-radius: var(--radius-sm);
   padding: 10px 14px 8px;
   display: flex;

@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="fairy">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>Siro Plan - Gestor de Proyectos y Tareas</title>
+    <title>Siro Plan - Project &amp; Task Management with Pomodoro Timer</title>
     <meta name="description"
-        content="Siro Plan es un planificador de tareas para proyectos con temporizador Pomodoro integrado.">
+        content="Siro Plan is a project and task management web app featuring a Kanban board, multi-theme customization, and an integrated Pomodoro focus timer.">
+    <meta name="robots" content="index, follow">
     <link rel="icon" type="image/x-icon" href="./src/assets/favicon.ico">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Karla:ital,wght@0,200..800;1,200..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
         rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library@1.1.0/fonts/iconfont.min.css"
         rel="stylesheet">
 
@@ -34,8 +35,8 @@
                 <span class="splash-sparkle sparkle-2">✧</span>
                 <span class="splash-sparkle sparkle-3">✦</span>
                 <div class="splash-mascot">
-                    <img src="./src/assets/siro-blinking-1.png" alt="Siro Mascot" class="frame-1">
-                    <img src="./src/assets/siro-blinking-2.png" alt="Siro Mascot" class="frame-2">
+                    <img src="./src/assets/siro-blinking-1.png" alt="Siro mascot" class="frame-1">
+                    <img src="./src/assets/siro-blinking-2.png" alt="Siro mascot" class="frame-2">
                 </div>
             </div>
 
@@ -54,96 +55,55 @@
 
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <aside class="sidebar-aside" id="sidebarAside">
+    <aside class="sidebar-aside" id="sidebarAside" aria-label="Workspace sidebar">
 
         <header class="sidebar-header">
             <div class="user-container">
                 <div class="user-greeting">
-                    <img class="avatar" src="src/assets/avatar-profile.png" alt="User avatar">
+                    <img class="avatar" src="./src/assets/avatar-profile.png" alt="User profile avatar">
                     <div class="user-info">
                         <p class="user-welcome">Welcome Back</p>
                         <p class="user-text">Elynzx</p>
                     </div>
                 </div>
-                <button class="logout-box" type="button" title="Logout" aria-label="Logout">
+                <button id="btnThemeSettings" class="btn btn-small" type="button" title="Theme settings"
+                    aria-label="Open theme settings">
+                    <i class="hn hn-cog-solid"></i>
+                </button>
+                <button class="logout-box" type="button" title="Log out" aria-label="Log out">
                     <i class="hn hn-logout-solid"></i>
                 </button>
             </div>
         </header>
 
-        <main class="sidebar-main">
-            <section class="menu-container">
-                <nav class="sidebar-menu" aria-label="Main Navigation">
+        <div class="sidebar-main">
+            <section class="menu-container" aria-label="Main navigation">
+                <nav class="sidebar-menu" aria-label="Primary menu">
                     <a href="#dashboard" class="menu-item">
                         <span class="menu-icon"><i class="hn hn-command"></i></span>
                         <span class="menu-label">Dashboard</span>
-                        <i class='bx bx-chevron-right menu-arrow'></i>
+                        <i class="bx bx-chevron-right menu-arrow"></i>
                     </a>
                     <a href="#projects" class="menu-item">
                         <span class="menu-icon"><i class="hn hn-sparkles"></i></span>
                         <span class="menu-label">Projects</span>
-                        <i class='bx bx-chevron-right menu-arrow'></i>
+                        <i class="bx bx-chevron-right menu-arrow"></i>
                     </a>
                     <a href="#kanban" class="menu-item active">
                         <span class="menu-icon"><i class="hn hn-box-heart-solid"></i></span>
                         <span class="menu-label">Kanban Board</span>
-                        <i class='bx bx-chevron-right menu-arrow'></i>
+                        <i class="bx bx-chevron-right menu-arrow"></i>
                     </a>
                 </nav>
             </section>
 
-            <section class="pomodoro-container">
-                <div class="pomodoro-header">
-                    <h3 class="pomodoro-title">Siro Focus Space</h3>
-                    <p class="pomodoro-tag">Mindful Flow</p>
-                </div>
-
-                <div class="timer-container">
-                    <div class="timer-option">
-                        <p class="active">Pomodoro</p>
-                        <p>Short Break</p>
-                        <p>Long Break</p>
-                    </div>
-
-                    <div class="timer-centerpiece">
-                        <div class="pomodoro-mascot">
-                            <img src="./src/assets/siro-blinking-1.png" alt="Siro Focus Buddy" class="frame-1">
-                            <img src="./src/assets/siro-blinking-2.png" alt="Siro Focus Buddy" class="frame-2">
-                        </div>
-                        <div class="timer-display">
-                            <p class="time"></p>
-                            <p class="timer-status">Ready when you are</p>
-                        </div>
-                    </div>
-
-                    <div class="timer-footer">
-                        <div class="timer-footer-actions">
-                            <button id="btnStartTimer" class="btn btn-primary btn-timer"><i
-                                    class="hn hn-play-solid"></i>Start</button>
-                            <button id="btnPauseTimer" class="btn btn-secondary btn-timer"><i
-                                    class="hn hn-pause-solid"></i>Pause</button>
-                            <button id="btnResetTimer" class="btn btn-small btn-timer-reset" aria-label="Reset timer"><i
-                                    class="hn hn-refresh-solid"></i></button>
-                        </div>
-                        <div class="timer-footer-log">
-                            <p class="log-label">Today : </p>
-                            <div class="timer-log-activity">
-                                <i class="hn hn-star-solid"></i>
-                                <i class="hn hn-star-solid"></i>
-                                <i class="hn hn-star-solid"></i>
-                                <i class="hn hn-star-solid"></i>
-                            </div>
-                            <p class="log-count"></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+            <section id="pomodoroContainer" class="pomodoro-container" aria-label="Pomodoro timer"></section>
+        </div>
 
         <footer class="sidebar-footer">
             <div class="footer-cozy-row">
                 <div class="siro-footer-box">
-                    <img src="./src/assets/siro-idle.png" alt="Siro Mascot" class="siro-footer-img">
+                    <img src="./src/assets/siro-idle.png" alt="Siro mascot idle" class="siro-footer-img">
                 </div>
                 <div class="footer-message">
                     <p class="footer-text">One little task at a time.</p>
@@ -152,8 +112,8 @@
             </div>
             <div class="footer-credits">
                 <a href="https://github.com/elynzx" target="_blank" rel="noopener noreferrer" class="footer-credit-link"
-                    title="Elynzx GitHub Profile">
-                    <i class='bx bxl-github'></i>
+                    title="Elynzx GitHub profile">
+                    <i class="bx bxl-github"></i>
                     <span>Creator @elynzx</span>
                 </a>
             </div>
@@ -185,12 +145,12 @@
 
                     <div class="header-progress-group">
                         <div class="siro-pointing-container">
-                            <img src="./src/assets/siro-pointing-1.png" alt="Siro señalando" class="frame-1">
-                            <img src="./src/assets/siro-pointing-2.png" alt="Siro señalando" class="frame-2">
+                            <img src="./src/assets/siro-pointing-1.png" alt="Siro pointing" class="frame-1">
+                            <img src="./src/assets/siro-pointing-2.png" alt="Siro pointing" class="frame-2">
                         </div>
                         <div class="progress-bar">
                             <div class="siro-speech-bubble">
-                                <i class='bx bx-calendar-star'></i>
+                                <i class="bx bx-calendar-star"></i>
                                 <span class="progress-label">Keep it up! You got this!</span>
                             </div>
                             <div class="progress-bar-container">
@@ -208,19 +168,19 @@
                     <div class="projects-tabs-bar">
                         <div class="tabs-wrapper">
                         </div>
-                        <button id="btnProject" class="btn btn-add-project" title="Create new project"
+                        <button type="button" id="btnProject" class="btn btn-add-project" title="Create new project"
                             aria-label="Create new project">
                             <i class="hn hn-plus-solid"></i> New Project
                         </button>
                     </div>
-                    <button id="btnTask" class="btn btn-primary btn-task">
+                    <button type="button" id="btnTask" class="btn btn-primary btn-task">
                         <i class="hn hn-plus-solid"></i> New Task
                     </button>
                 </section>
 
                 <section class="kanban-section">
                     <div class="kanban-mobile-toolbar">
-                        <button id="btnTaskMobile" class="btn btn-primary btn-task-mobile">
+                        <button type="button" id="btnTaskMobile" class="btn btn-primary btn-task-mobile">
                             <i class="hn hn-plus-solid"></i> New Task
                         </button>
                     </div>
