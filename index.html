@@ -28,6 +28,7 @@
 
 <body class="app-layout">
 
+    <!-- Splash Screen -->
     <div id="splashScreen" class="splash-screen" role="status" aria-label="Loading Siro Plan">
         <div class="splash-content">
             <div class="splash-mascot-wrapper">
@@ -53,8 +54,10 @@
         </div>
     </div>
 
+    <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
+    <!-- Sidebar Aside -->
     <aside class="sidebar-aside" id="sidebarAside" aria-label="Workspace sidebar">
 
         <header class="sidebar-header">
@@ -66,10 +69,6 @@
                         <p class="user-text">Elynzx</p>
                     </div>
                 </div>
-                <button id="btnThemeSettings" class="btn btn-small" type="button" title="Theme settings"
-                    aria-label="Open theme settings">
-                    <i class="hn hn-cog-solid"></i>
-                </button>
                 <button class="logout-box" type="button" title="Log out" aria-label="Log out">
                     <i class="hn hn-logout-solid"></i>
                 </button>
@@ -79,7 +78,7 @@
         <div class="sidebar-main">
             <section class="menu-container" aria-label="Main navigation">
                 <nav class="sidebar-menu" aria-label="Primary menu">
-                    <a href="#dashboard" class="menu-item">
+                    <a href="#dashboard" class="menu-item active">
                         <span class="menu-icon"><i class="hn hn-command"></i></span>
                         <span class="menu-label">Dashboard</span>
                         <i class="bx bx-chevron-right menu-arrow"></i>
@@ -89,7 +88,7 @@
                         <span class="menu-label">Projects</span>
                         <i class="bx bx-chevron-right menu-arrow"></i>
                     </a>
-                    <a href="#kanban" class="menu-item active">
+                    <a href="#kanban" class="menu-item">
                         <span class="menu-icon"><i class="hn hn-box-heart-solid"></i></span>
                         <span class="menu-label">Kanban Board</span>
                         <i class="bx bx-chevron-right menu-arrow"></i>
@@ -118,11 +117,15 @@
                 </a>
             </div>
         </footer>
+        <button id="btnThemeSettings" class="btn btn-ghost" type="button" title="Configuration"
+            aria-label="Open configuration">
+            <i class="hn hn-cog-solid"></i>
+            <span>Theme Configuration</span>
+        </button>
 
     </aside>
 
     <main class="view-container">
-
         <div class="mobile-topbar">
             <button type="button" id="btnOpenSidebar" class="btn btn-small mobile-menu-btn" aria-label="Open menu">
                 <i class="hn hn-grid-solid"></i>
@@ -134,105 +137,7 @@
             </button>
         </div>
 
-        <div class="board-container">
-
-            <header class="board-header">
-                <div class="board-brand">
-                    <div class="brand-text">
-                        <h1 class="title">Siro Plan - Project management</h1>
-                        <p class="subtitle">A little list for a lovely, productive day.</p>
-                    </div>
-
-                    <div class="header-progress-group">
-                        <div class="siro-pointing-container">
-                            <img src="./src/assets/siro-pointing-1.png" alt="Siro pointing" class="frame-1">
-                            <img src="./src/assets/siro-pointing-2.png" alt="Siro pointing" class="frame-2">
-                        </div>
-                        <div class="progress-bar">
-                            <div class="siro-speech-bubble">
-                                <i class="bx bx-calendar-star"></i>
-                                <span class="progress-label">Keep it up! You got this!</span>
-                            </div>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar-fill"></div>
-                                <span class="progress-text">1/2 tasks done</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <div class="projects-container">
-
-                <section class="projects-section">
-                    <div class="projects-tabs-bar">
-                        <div class="tabs-wrapper">
-                        </div>
-                        <button type="button" id="btnProject" class="btn btn-add-project" title="Create new project"
-                            aria-label="Create new project">
-                            <i class="hn hn-plus-solid"></i> New Project
-                        </button>
-                    </div>
-                    <button type="button" id="btnTask" class="btn btn-primary btn-task">
-                        <i class="hn hn-plus-solid"></i> New Task
-                    </button>
-                </section>
-
-                <section class="kanban-section">
-                    <div class="kanban-mobile-toolbar">
-                        <button type="button" id="btnTaskMobile" class="btn btn-primary btn-task-mobile">
-                            <i class="hn hn-plus-solid"></i> New Task
-                        </button>
-                    </div>
-                    <div class="kanban-board-layout">
-                        <div class="kanban-column" id="column-todo" data-status="To Do">
-                            <div class="column-header status-todo">
-                                <span class="status-dot"></span>
-                                <h3>To Do</h3>
-                                <span class="tasks-count-badge"></span>
-                            </div>
-
-                            <div class="cards-dropzone" id="tasks-todo-container">
-                            </div>
-                        </div>
-
-                        <div class="kanban-column" id="column-inprogress" data-status="In Progress">
-                            <div class="column-header status-inprogress">
-                                <span class="status-dot"></span>
-                                <h3>In Progress</h3>
-                                <span class="tasks-count-badge"></span>
-                            </div>
-
-                            <div class="cards-dropzone" id="tasks-inprogress-container">
-                            </div>
-                        </div>
-
-                        <div class="kanban-column" id="column-inreview" data-status="In Review">
-                            <div class="column-header status-inreview">
-                                <span class="status-dot"></span>
-                                <h3>In review</h3>
-                                <span class="tasks-count-badge"></span>
-                            </div>
-
-                            <div class="cards-dropzone" id="tasks-inreview-container">
-                            </div>
-                        </div>
-
-                        <div class="kanban-column" id="column-done" data-status="Done">
-                            <div class="column-header status-done">
-                                <span class="status-dot"></span>
-                                <h3>Done</h3>
-                                <span class="tasks-count-badge"></span>
-                            </div>
-
-                            <div class="cards-dropzone" id="tasks-done-container">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-        </div>
+        <div id="mainContent" class="main-content"></div>
     </main>
 
 </body>
