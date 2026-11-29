@@ -1,5 +1,10 @@
+/**
+ * @file task-card.css
+ * @description Task Card, Expandable Subtasks Checklist & Priority Badge styles
+ */
+
 .task-card-item {
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border: var(--border-dashed);
   border-radius: 16px;
   padding: 16px;
@@ -21,12 +26,12 @@
 .task-card-item.is-dragging {
   opacity: 0.45;
   transform: scale(0.97);
-  border-color: var(--color-secondary);
+  border-color: var(--accent-primary);
 }
 
 .task-card-item:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--color-secondary);
+  border-color: var(--accent-primary);
 }
 
 .card-item-header {
@@ -39,24 +44,24 @@
   font-weight: 700;
   padding: 2px 14px;
   border-radius: 7px;
-  background-color: var(--color-primary);
-  color: var(--color-tertiary);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-heading);
 }
 
 .task-card-title {
   font-family: var(--font-title);
   font-size: 16px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
 }
 
 .task-card-description {
   font-family: var(--font-main);
   font-size: 13px;
-  color: var(--color-text);
+  color: var(--text-body);
   line-height: 1.4;
 }
 
-/* Subtasks Desplegable */
+/* Subtasks dropdown */
 .task-subtasks-wrapper {
   margin-top: 6px;
   display: flex;
@@ -85,7 +90,7 @@
   gap: 6px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed var(--color-primary);
+  border-top: 1px dashed var(--bg-surface-alt);
 }
 
 .task-subtasks-wrapper.is-open .checklist-container {
@@ -98,7 +103,7 @@
   gap: 8px;
   font-family: var(--font-main);
   font-size: 13px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   cursor: pointer;
   padding: 2px 0;
   user-select: none;
@@ -107,32 +112,36 @@
 .subtask-checkbox {
   width: 16px;
   height: 16px;
-  border: 1.5px solid var(--color-text);
+  border: 1.5px solid var(--text-body);
   border-radius: 5px;
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .subtask-checkbox i {
-  color: var(--color-surface);
+  color: var(--text-on-accent);
   font-size: 10px;
   line-height: 1;
   opacity: 0;
   transform: scale(0.6);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .checklist-item:hover .subtask-checkbox {
-  border-color: var(--color-secondary);
+  border-color: var(--accent-primary);
 }
 
 .checklist-item.checked .subtask-checkbox {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .checklist-item.checked .subtask-checkbox i {
@@ -142,7 +151,7 @@
 
 .checklist-item.checked .subtask-label {
   text-decoration: line-through;
-  color: var(--color-text);
+  color: var(--text-muted);
 }
 
 /* Card footer */
@@ -150,12 +159,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px dashed var(--color-tertiary);
+  border-top: 1px dashed var(--border-color);
   padding-top: 10px;
   font-family: var(--font-title);
   font-size: 14px;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--text-body);
   height: 100%;
 }
 
@@ -177,8 +186,8 @@
 }
 
 .user-avatar {
-  background-color: var(--color-secondary);
-  color: var(--color-surface);
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
   width: 30px;
   height: 25px;
   border-radius: 10px;
@@ -201,15 +210,15 @@
 
 .badge-low {
   background-color: var(--tag-low);
-  color: var(--color-surface);
+  color: var(--text-on-accent);
 }
 .badge-medium {
   background-color: var(--tag-medium);
-  color: var(--color-surface);
+  color: var(--text-on-accent);
 }
 .badge-high {
   background-color: var(--tag-high);
-  color: var(--color-surface);
+  color: var(--text-on-accent);
 }
 
 /* Empty card */
@@ -218,7 +227,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-mutted);
+  color: var(--text-muted);
   padding: 32px 16px;
   text-align: center;
   margin-top: 50px;

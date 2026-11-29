@@ -1,3 +1,8 @@
+/**
+ * @file task-modal.css
+ * @description Task creation & editing Modal styles.
+ */
+
 #taskModal {
   position: fixed;
   inset: 0;
@@ -35,14 +40,14 @@
 }
 
 .modal-col-details {
-  background-color: var(--color-primary);
+  background-color: var(--bg-surface-alt);
   border-radius: var(--radius-sm);
   padding: 22px 24px;
 }
 
 .details-panel-header {
   padding-bottom: 8px;
-  border-bottom: 1px dashed rgba(62, 59, 64, 0.25);
+  border-bottom: var(--border-dashed);
   margin-bottom: 14px;
 }
 
@@ -52,9 +57,10 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: var(--color-text);
+  color: var(--text-muted);
 }
 
+/* Subtasks Checklist */
 .form-group-subtasks {
   flex: 1;
   display: flex;
@@ -66,7 +72,7 @@
   font-family: var(--font-main);
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   padding: 1px 10px;
 }
 
@@ -78,13 +84,13 @@
   margin-top: 2px;
   margin-bottom: 0;
   border-radius: 10px;
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border: var(--border-input) !important;
   height: 38px;
 }
 
 .checklist-input-wrapper:focus-within {
-  outline: 1.5px solid var(--color-secondary);
+  outline: 1.5px solid var(--accent-primary);
 }
 
 #inputSubtask {
@@ -108,7 +114,7 @@
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent;
+  scrollbar-color: var(--bg-surface-alt) transparent;
 }
 
 .modal-subtasks-list:empty {
@@ -122,17 +128,17 @@
   gap: 8px;
   padding: 4px 8px;
   border-radius: 9px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--bg-surface-alt);
   font-family: var(--font-main);
   font-size: 14px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   min-width: 0;
   transition: var(--transition-fast);
 }
 
 .modal-subtask-item:not(.checked):focus-within {
-  border-color: var(--color-secondary);
+  border-color: var(--accent-primary);
 }
 
 .modal-subtask-toggle {
@@ -141,8 +147,8 @@
 }
 
 .modal-subtask-item.checked .subtask-checkbox {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .modal-subtask-item.checked .subtask-checkbox i {
@@ -161,7 +167,7 @@
   font-family: var(--font-main);
   font-size: 14px !important;
   font-weight: 600;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   min-width: 0;
   cursor: text;
 }
@@ -169,12 +175,13 @@
 .modal-subtask-item.checked .modal-subtask-input,
 .modal-subtask-input:disabled {
   text-decoration: line-through;
-  color: var(--color-text);
+  color: var(--text-muted);
   cursor: default;
   pointer-events: none;
   user-select: none;
 }
 
+/* Priority Choice Badges in TaskModal */
 .modal-badge-group {
   display: flex;
   gap: 8px;
@@ -187,8 +194,8 @@
   padding: 0 10px;
   border-radius: 9px;
   border: 1.5px solid transparent;
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
   font-family: var(--font-title);
   font-size: 13px;
   font-weight: 700;
@@ -201,29 +208,30 @@
 }
 
 .modal-choice-badge:hover:not(.active) {
-  border-color: var(--color-secondary);
-  color: var(--color-tertiary);
+  border-color: var(--accent-primary);
+  color: var(--text-heading);
   transform: translateY(-1px);
 }
 
 .priority-choice-low.active {
   background-color: var(--tag-low);
-  color: var(--color-surface);
-  border-color: var(--color-tertiary);
+  color: var(--text-on-accent);
+  border-color: var(--border-color);
 }
 
 .priority-choice-medium.active {
   background-color: var(--tag-medium);
-  color: var(--color-surface);
-  border-color: var(--color-tertiary);
+  color: var(--text-on-accent);
+  border-color: var(--border-color);
 }
 
 .priority-choice-high.active {
   background-color: var(--tag-high);
-  color: var(--color-surface);
-  border-color: var(--color-tertiary);
+  color: var(--text-on-accent);
+  border-color: var(--border-color);
 }
 
+/* Custom Project Selector */
 .modal-project-dropdown {
   position: relative;
   width: 100%;
@@ -236,8 +244,8 @@
   padding: 0 12px;
   border-radius: 10px;
   border: var(--border-input);
-  background-color: var(--color-surface);
-  color: var(--color-tertiary);
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
   font-family: var(--font-title);
   font-size: 14px;
   font-weight: 700;
@@ -251,7 +259,7 @@
 
 .modal-project-trigger:hover:not(.is-disabled),
 .modal-project-trigger.is-open {
-  border-color: var(--color-secondary);
+  border-color: var(--accent-primary);
 }
 
 .modal-project-trigger.is-disabled {
@@ -267,7 +275,7 @@
 
 .modal-project-trigger .dropdown-chevron {
   font-size: 11px;
-  color: var(--color-text);
+  color: var(--text-muted);
   transition: transform 0.22s ease;
   flex-shrink: 0;
 }
@@ -283,7 +291,7 @@
   width: 100%;
   max-height: 195px;
   overflow-y: auto;
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border: var(--border-main);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
@@ -293,7 +301,7 @@
   gap: 4px;
   z-index: 120;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent;
+  scrollbar-color: var(--bg-surface-alt) transparent;
 }
 
 .modal-project-menu.is-open {
@@ -313,7 +321,7 @@
   font-family: var(--font-title);
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -321,7 +329,7 @@
 
 .modal-project-option:hover,
 .modal-project-option.is-active {
-  background-color: var(--color-primary);
+  background-color: var(--accent-soft);
 }
 
 .modal-option-title {
@@ -333,7 +341,7 @@
 
 .modal-option-check {
   font-size: 11px;
-  color: var(--color-secondary);
+  color: var(--accent-primary);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -346,7 +354,7 @@
   padding: 8px 10px;
   font-family: var(--font-main);
   font-size: 12px;
-  color: var(--color-text);
+  color: var(--text-muted);
   text-align: center;
 }
 

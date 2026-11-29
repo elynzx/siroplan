@@ -1,3 +1,8 @@
+/**
+ * @file project-tabs.css
+ * @description Folder-Style Project Filter Tabs & Mobile Project Selector
+ */
+
 .projects-section {
   width: 100%;
   display: flex;
@@ -31,8 +36,8 @@
 .tab-btn {
   font-family: var(--font-title);
   font-weight: 700;
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,18 +55,17 @@
   transition: var(--transition-fast);
 }
 
-
 .tab-btn.active {
-  background-color: var(--color-canvas);
-  color: var(--color-tertiary);
+  background-color: var(--bg-app);
+  color: var(--text-heading);
   position: relative;
-  border-bottom: 2px solid var(--color-canvas);
+  border-bottom: 2px solid var(--bg-app);
   z-index: 10;
 }
 
 .tab-btn:hover:not(.active) {
-  background-color: var(--color-bg);
-  color: var(--color-tertiary);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-heading);
 }
 
 .tab-all-mobile {
@@ -82,7 +86,8 @@
   margin-bottom: 6px;
   border-radius: 10px;
   border: var(--border-dashed);
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
 }
 
 .btn-task {
@@ -162,7 +167,7 @@
     left: 0;
     width: 100%;
     min-width: 185px;
-    background-color: var(--color-surface);
+    background-color: var(--bg-surface);
     border: var(--border-main);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-md);
@@ -187,14 +192,14 @@
     font-family: var(--font-title);
     font-size: 13px;
     font-weight: 700;
-    color: var(--color-tertiary);
+    color: var(--text-heading);
     cursor: pointer;
     transition: background-color 0.15s ease;
   }
 
   .mobile-project-option:hover,
   .mobile-project-option.is-active {
-    background-color: var(--color-primary);
+    background-color: var(--accent-soft);
   }
 
   .mobile-option-title {
@@ -214,7 +219,7 @@
     padding: 8px 10px;
     font-family: var(--font-main);
     font-size: 12px;
-    color: var(--color-text);
+    color: var(--text-muted);
     text-align: center;
   }
 
@@ -232,7 +237,7 @@
     font-family: var(--font-title);
     font-size: 13px;
     font-weight: 700;
-    color: var(--color-secondary);
+    color: var(--accent-primary);
     cursor: pointer;
     transition:
       background-color 0.15s ease,
@@ -245,8 +250,8 @@
 
   .mobile-project-add-option:hover,
   .mobile-project-add-option:active {
-    background-color: var(--color-bg);
-    color: var(--color-tertiary);
+    background-color: var(--bg-app);
+    color: var(--text-heading);
   }
 
   .btn-add-project {

@@ -1,6 +1,11 @@
+/**
+ * @file pomodoro.css
+ * @description Pomodoro Focus Timer Widget styles.
+ */
+
 .pomodoro-container {
   width: 100%;
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
   padding: 16px 18px;
@@ -24,7 +29,7 @@
   font-family: var(--font-main);
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--text-muted);
   letter-spacing: 0.5px;
 }
 
@@ -32,7 +37,7 @@
   font-family: var(--font-title);
   font-size: 18px;
   font-weight: 800;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   line-height: 1.1;
 }
 
@@ -89,7 +94,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  background-color: var(--color-bg);
+  background-color: var(--bg-app);
   border-radius: 10px;
   padding: 4px;
 }
@@ -100,7 +105,7 @@
   font-family: var(--font-title);
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--text-body);
   padding: 5px 6px;
   border-radius: 8px;
   cursor: pointer;
@@ -108,25 +113,25 @@
 }
 
 .timer-option p:hover:not(.active) {
-  color: var(--color-tertiary);
+  color: var(--text-heading);
 }
 
 .timer-option p.active {
-  background-color: var(--color-surface);
-  color: var(--color-tertiary);
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
   box-shadow: var(--shadow-md);
 }
 
 .timer-option p.is-running:not(.active) {
-  color: var(--color-secondary);
-  background-color: var(--color-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
 }
 
 .time {
   font-family: var(--font-title);
   font-size: 42px;
   font-weight: 800;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   line-height: 1;
   letter-spacing: 1.5px;
 }
@@ -135,7 +140,7 @@
   font-family: var(--font-main);
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
@@ -181,7 +186,7 @@
 
 .log-label,
 .log-count {
-  color: var(--color-text);
+  color: var(--text-muted);
 }
 
 .timer-log-activity {
@@ -192,12 +197,13 @@
 
 .timer-log-activity i {
   font-size: 15px;
-  color: var(--color-primary);
+  color: var(--bg-surface-alt);
   transition: var(--transition-bounce);
 }
 
 .timer-log-activity i.is-done {
-  color: var(--color-secondary);
+  color: var(--accent-primary);
+  animation: checkPop 0.28s ease-out;
 }
 
 .timer-log-activity i:hover {

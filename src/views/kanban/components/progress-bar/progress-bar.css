@@ -1,3 +1,8 @@
+/**
+ * @file progress-bar.css
+ * @description Board header Task Progress Bar & Siro Speech Bubble styles
+ */
+
 .progress-bar {
   width: 450px;
   flex-shrink: 0;
@@ -8,7 +13,7 @@
   gap: 7px;
   font-family: var(--font-title);
   font-weight: 600;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
   font-size: 14px;
 }
 
@@ -19,8 +24,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-tertiary);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-color);
   border-radius: 14px 14px 14px 14px;
   padding: 6px 18px;
   box-shadow: var(--shadow-md);
@@ -35,9 +40,9 @@
   bottom: 4px;
   width: 8px;
   height: 12px;
-  background-color: var(--color-surface);
-  border-left: 2px solid var(--color-tertiary);
-  border-bottom: 2px solid var(--color-tertiary);
+  background-color: var(--bg-surface);
+  border-left: 2px solid var(--border-color);
+  border-bottom: 2px solid var(--border-color);
   transform: rotate(29deg);
   border-radius: 0 0 0 3px;
 }
@@ -49,12 +54,12 @@
 .progress-label {
   font-family: var(--font-title);
   font-size: 13px;
-  color: var(--color-tertiary);
+  color: var(--text-heading);
 }
 
 .progress-bar-container {
   width: 100%;
-  background-color: var(--color-surface);
+  background-color: var(--bg-surface);
   border: var(--border-main);
   border-radius: var(--radius-sm);
   height: 26px;
@@ -63,7 +68,7 @@
 }
 
 .progress-bar-fill {
-  background-color: var(--color-secondary);
+  background-color: var(--accent-primary);
   height: 100%;
   width: 50%;
   transition: width 0.3s ease;
@@ -77,7 +82,7 @@
   z-index: 2;
   font-family: var(--font-title);
   font-size: 14px;
-  font-weight: 500;
-  color: var(--color-surface);
+  font-weight: 600;
+  color: var(--text-heading);
   margin-left: 12px;
 }
