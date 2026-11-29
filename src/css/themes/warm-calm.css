@@ -1,0 +1,35 @@
+:root,
+[data-theme="warm-calm"] {
+  --bg-canvas: #eaf2f5;
+  --bg-app: #f4f8fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #dfeef2;
+
+  --text-heading: #1e2b3c;
+  --text-body: #4a5b70;
+  --text-muted: #7b8da3;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #4ba8b5;
+  --accent-primary-hover: #398e9a;
+  --accent-soft: #d7eff2;
+
+  /* Borders & Feedback */
+  --border-color: #263849;
+  --color-error: #e06c75;
+
+  /* Ambient Gradients */
+  --ambient-glow-1: rgba(122, 193, 200, 0.38);
+  --ambient-glow-2: rgba(249, 190, 74, 0.26);
+
+  /* Priority Tags */
+  --tag-low: #68b5bf;
+  --tag-medium: #f2b138;
+  --tag-high: #6b9ef2;
+
+  /* Kanban Status Indicators */
+  --dot-todo: #7ac1c8;
+  --dot-inprogress: #f9be4a;
+  --dot-inreview: #7daef7;
+  --dot-done: #6fd0a8;
+}
