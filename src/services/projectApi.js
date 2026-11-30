@@ -10,9 +10,6 @@ export async function getProjectsFromApi() {
   try {
     const response = await fetch(PROJECTS_URL, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
     });
 
     if (!response.ok) {
