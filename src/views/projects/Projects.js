@@ -89,10 +89,13 @@ export function initProjectsView(
       async function (projectId) {
         try {
           await projectManager.deleteProject(projectId);
-          await taskManager.fetchTasks();
+          taskManager.taskList = taskManager.taskList.filter(
+            (task) => String(task.project) !== String(projectId),
+          );
           updateCards();
         } catch (error) {
           console.error(error);
+          updateCards();
         }
       },
       function (projectId) {
