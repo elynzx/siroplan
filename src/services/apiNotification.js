@@ -1,7 +1,13 @@
-export const BASE_URL = "http://localhost:8080/api";
+const isLocalhost =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
+export const BASE_URL = isLocalhost
+  ? "http://localhost:8080/api"
+  : "https://siroplan-backend.onrender.com/api";
 
 export function showApiNotification(message) {
-  // Si el Splash Screen sigue abierto esperando al servidor, no mostramos el banner rojo encima
+
   const splashScreen = document.getElementById("splashScreen");
   if (splashScreen && !splashScreen.classList.contains("is-hidden")) {
     return;
