@@ -1,6 +1,5 @@
 .project-card {
   background-color: var(--bg-surface);
-  border: var(--border-dashed);
   border-radius: 16px;
   padding: 18px;
   display: flex;

@@ -1,20 +1,20 @@
 [data-theme="slate"] {
-  --bg-canvas: #4a4c48;
-  --bg-app: #e2e4dc;
-  --bg-surface: #f5f6f2;
-  --bg-surface-alt: #d8dbd2;
+  --bg-canvas: #282828;
+  --bg-app: #535353;
+  --bg-surface: #3c3c3c;
+  --bg-surface-alt: #474747;
 
-  --text-heading: #1c1e1b;
-  --text-body: #464844;
-  --text-muted: #737670;
-  --text-on-accent: #1c1e1b;
+  --text-heading: #ffffff;
+  --text-body: #dcdcdc;
+  --text-muted: #e1e1e1;
+  --text-on-accent: #1e1e1e;
 
-  --accent-primary: #d8ee32;
-  --accent-primary-hover: #c3d91c;
-  --accent-soft: #e6ecba;
+  --accent-primary: #c5ea69;
+  --accent-primary-hover: #e08a6f;
+  --accent-soft: #adadad;
 
   /* Borders & Feedback */
-  --border-color: #242623;
+  --border-color: #6b6b6b;
   --color-error: #d9534f;
 
   /* Ambient Gradients */
