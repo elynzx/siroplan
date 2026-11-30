@@ -112,11 +112,20 @@ export function renderProjectCards(
   });
 
   container.querySelectorAll(".project-delete-btn").forEach((btn) => {
-    btn.addEventListener("click", (event) => {
+    btn.addEventListener("click", async (event) => {
       event.stopPropagation();
+      if (btn.disabled) return;
+
+      btn.disabled = true;
+      const card = btn.closest(".project-card");
+      if (card) {
+        card.style.opacity = "0.5";
+        card.style.pointerEvents = "none";
+      }
+
       const projectId = btn.getAttribute("data-delete-id");
       if (typeof onDeleteProject === "function") {
-        onDeleteProject(projectId);
+        await onDeleteProject(projectId);
       }
     });
   });

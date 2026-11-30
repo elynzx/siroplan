@@ -47,6 +47,9 @@ export function showApiNotification(message) {
   }, 8000);
 }
 
+export const SERVER_SLEEP_MESSAGE =
+  "Siro's server is waking up from sleep mode. Please wait about 40–50 seconds and try again";
+
 export async function handleHttpError(response) {
   let errorMessage = "Something went wrong. Please try again in a moment.";
 
@@ -56,8 +59,7 @@ export async function handleHttpError(response) {
   } else if (response.status === 404) {
     errorMessage = await response.text();
   } else if (response.status >= 500) {
-    errorMessage =
-      "Siro's server is waking up from sleep mode (free cloud hosting). Please wait about 30–50 seconds and refresh the page!";
+    errorMessage = SERVER_SLEEP_MESSAGE;
   }
 
   showApiNotification(errorMessage);
@@ -66,9 +68,7 @@ export async function handleHttpError(response) {
 
 export function handleConnectionError(error) {
   if (error instanceof TypeError) {
-    showApiNotification(
-      "Siro's server is waking up from sleep mode (free cloud hosting). Please wait about 30–50 seconds and refresh the page!",
-    );
+    showApiNotification(SERVER_SLEEP_MESSAGE);
   }
   throw error;
 }
