@@ -10,9 +10,6 @@ export async function getTasksFromApi() {
   try {
     const response = await fetch(TASKS_URL, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
     });
 
     if (!response.ok) {

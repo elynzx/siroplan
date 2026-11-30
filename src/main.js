@@ -26,9 +26,7 @@ async function waitForServerAndLoadData(projectManager, taskManager) {
       ]);
       serverIsAwake = true;
     } catch {
-      setSplashMessage(
-        "Hang tight with Siro while the server wakes up",
-      );
+      setSplashMessage("Hang tight with Siro while the server wakes up...");
       await new Promise((resolve) => setTimeout(resolve, 3000));
     }
   }
