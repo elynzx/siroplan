@@ -288,6 +288,15 @@ export function renderTaskModal(
 
     const validSubtasks = getFinalSubtasks();
 
+    const submitBtn = form.querySelector(".btn-submit");
+    if (submitBtn && submitBtn.disabled) return;
+
+    const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = taskToEdit ? "Saving..." : "Creating...";
+    }
+
     try {
       if (taskToEdit) {
         await taskManager.updateTaskData(
@@ -321,6 +330,10 @@ export function renderTaskModal(
       closeModal();
     } catch (error) {
       console.error(error);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      }
     }
   });
 }

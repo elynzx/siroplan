@@ -90,12 +90,20 @@ export function renderKanbanView(taskManager, projectManager) {
   document.querySelectorAll(".btn-complete-task").forEach((btn) => {
     btn.addEventListener("click", async (event) => {
       event.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true;
+
+      const card = btn.closest(".task-card-item");
+      if (card) card.style.opacity = "0.6";
+
       const taskId = event.currentTarget.dataset.id;
       try {
         await taskManager.updateTaskStatus(taskId, "Done");
         renderKanbanView(taskManager, projectManager);
       } catch (error) {
         console.error(error);
+        btn.disabled = false;
+        if (card) card.style.opacity = "1";
       }
     });
   });
@@ -103,12 +111,26 @@ export function renderKanbanView(taskManager, projectManager) {
   document.querySelectorAll(".btn-delete-task").forEach((btn) => {
     btn.addEventListener("click", async (event) => {
       event.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true;
+
+      const card = btn.closest(".task-card-item");
+      if (card) {
+        card.style.opacity = "0.5";
+        card.style.pointerEvents = "none";
+      }
+
       const taskId = event.currentTarget.dataset.id;
       try {
         await taskManager.deleteTask(taskId);
         renderKanbanView(taskManager, projectManager);
       } catch (error) {
         console.error(error);
+        btn.disabled = false;
+        if (card) {
+          card.style.opacity = "1";
+          card.style.pointerEvents = "auto";
+        }
       }
     });
   });

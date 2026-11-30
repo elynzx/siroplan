@@ -116,6 +116,15 @@ export function renderProjectModal(
     const projectName = projectInput ? projectInput.value.trim() : "";
     if (!projectName) return;
 
+    const submitBtn = form.querySelector(".btn-submit");
+    if (submitBtn && submitBtn.disabled) return;
+
+    const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = projectToEdit ? "Saving" : "Creating";
+    }
+
     try {
       if (projectToEdit) {
         await projectManager.updateProject(projectToEdit.id, projectName);
@@ -139,6 +148,10 @@ export function renderProjectModal(
       closeModal();
     } catch (error) {
       console.error(error);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      }
     }
   });
 }
